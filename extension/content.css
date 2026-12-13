@@ -1,0 +1,30 @@
+.sc-badge {
+    display: inline-block;
+    margin: 6px 0 0;
+    padding: 2px 9px;
+    border-radius: 999px;
+    border: 0;
+    color: #fff;
+    font: 600 11px/1.6 system-ui, sans-serif;
+    cursor: pointer
+}
+
+.sc-badge.medium {
+    background: #b7791f
+}
+
+.sc-badge.high {
+    background: #c62828
+}
+
+[data-sc="high"] {
+    outline: 2px solid #c62828;
+    outline-offset: 2px;
+    border-radius: 8px
+}
+
+[data-sc="medium"] {
+    outline: 2px solid #d69e2e;
+    outline-offset: 2px;
+    border-radius: 8px
+}

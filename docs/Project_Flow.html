@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scam Message Checker - Project Visual Flow</title>
+  <style>
+    :root {
+      --bg: #090b14;
+      --panel: rgba(22, 25, 48, .88);
+      --panel-2: rgba(31, 35, 67, .78);
+      --line: rgba(255,255,255,.12);
+      --text: #f7f8ff;
+      --muted: #adb4d2;
+      --indigo: #7c83ff;
+      --violet: #b36cff;
+      --cyan: #55d7e8;
+      --green: #4ed49b;
+      --red: #ff6b7a;
+      --amber: #ffc766;
+      --shadow: 0 18px 50px rgba(0,0,0,.32);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #050710;
+      color: var(--text);
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      overflow: hidden;
+    }
+    .app { display: grid; grid-template-columns: 210px 1fr; height: 100vh; }
+    aside {
+      padding: 22px 16px;
+      background: #0d1020;
+      border-right: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      z-index: 5;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; margin: 4px 6px 22px; }
+    .brand-mark {
+      width: 38px; height: 38px; border-radius: 12px;
+      display: grid; place-items: center;
+      background: linear-gradient(135deg, var(--indigo), var(--violet));
+      box-shadow: 0 8px 24px rgba(124,131,255,.28);
+    }
+    .nav { display: flex; flex-direction: column; gap: 6px; }
+    .nav button {
+      border: 0; background: transparent; color: var(--muted);
+      padding: 10px 10px; border-radius: 9px; text-align: left;
+      cursor: pointer; font: 700 12px/1.2 Inter, "Segoe UI", sans-serif;
+    }
+    .nav button span { display: inline-grid; place-items: center; width: 24px; height: 24px; margin-right: 7px; border-radius: 7px; background: rgba(255,255,255,.06); }
+    .nav button.active { background: linear-gradient(90deg, rgba(124,131,255,.22), rgba(124,131,255,.04)); color: white; }
+    .nav button.active span { background: var(--indigo); }
+    .controls { margin-top: auto; display: flex; justify-content: space-between; gap: 8px; }
+    .controls button {
+      width: 42px; height: 42px; border: 1px solid var(--line); border-radius: 10px;
+      background: var(--panel); color: white; cursor: pointer; font-size: 18px;
+    }
+    main { position: relative; overflow: hidden; background:
+      radial-gradient(circle at 84% 12%, rgba(124,131,255,.16), transparent 24%),
+      radial-gradient(circle at 10% 90%, rgba(179,108,255,.09), transparent 25%), var(--bg);
+    }
+    .slide {
+      position: absolute; inset: 0; padding: 38px 48px 42px;
+      display: none; flex-direction: column;
+      opacity: 0; transform: translateX(24px);
+      transition: opacity .28s ease, transform .28s ease;
+    }
+    .slide.active { display: flex; opacity: 1; transform: translateX(0); }
+    .eyebrow { color: var(--cyan); text-transform: uppercase; letter-spacing: 2.2px; font-size: 11px; font-weight: 900; }
+    h1 { margin: 8px 0 6px; font-size: clamp(34px, 4vw, 58px); line-height: 1.02; letter-spacing: -2px; }
+    h2 { margin: 6px 0 22px; font-size: 31px; letter-spacing: -.8px; }
+    .subtitle { color: var(--muted); font-size: 16px; max-width: 760px; }
+    .gradient { background: linear-gradient(90deg, #aeb3ff, #d7a4ff 55%, #75dbe8); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .pill { display: inline-flex; align-items: center; gap: 7px; width: fit-content; border: 1px solid var(--line); border-radius: 999px; padding: 7px 10px; color: var(--muted); font-size: 12px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 12px var(--green); }
+    .big-number { font-size: 44px; font-weight: 900; letter-spacing: -2px; }
+    .label { color: var(--muted); font-size: 12px; font-weight: 700; }
+    .muted { color: var(--muted); }
+    .chip { display: inline-block; margin: 4px 4px 0 0; border-radius: 999px; padding: 6px 9px; background: rgba(124,131,255,.11); color: #cfd2ff; font-size: 11px; }
+    .node {
+      min-height: 88px; padding: 14px; border-radius: 14px; border: 1px solid var(--line);
+      background: var(--panel-2); text-align: center; display: flex; flex-direction: column; justify-content: center;
+    }
+    .node strong { font-size: 14px; }
+    .node small { color: var(--muted); margin-top: 5px; }
+    .node.primary { border-color: rgba(124,131,255,.65); background: rgba(124,131,255,.14); }
+    .node.green { border-color: rgba(78,212,155,.58); }
+    .node.amber { border-color: rgba(255,199,102,.58); }
+    .node.red { border-color: rgba(255,107,122,.58); }
+    .arrow { display: grid; place-items: center; color: var(--muted); font-size: 24px; }
+    .flow { display: grid; align-items: stretch; }
+    .flow-horizontal { grid-template-columns: 1fr 35px 1fr 35px 1fr 35px 1fr; }
+    .flow-5 { grid-template-columns: 1fr 28px 1fr 28px 1fr 28px 1fr 28px 1fr; }
+    .doc-card { padding: 16px; min-height: 118px; position: relative; }
+    .doc-card b { display: block; font-size: 14px; margin-bottom: 8px; }
+    .doc-card small { color: var(--muted); line-height: 1.55; }
+    .doc-card::before { content: ""; position: absolute; left: 0; top: 16px; bottom: 16px; width: 3px; border-radius: 3px; background: var(--indigo); }
+    .bar { height: 10px; border-radius: 999px; background: rgba(255,255,255,.08); overflow: hidden; margin-top: 9px; }
+    .bar i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--indigo), var(--cyan)); }
+    .screen {
+      height: 390px; border-radius: 18px; border: 1px solid var(--line); background: #11142a;
+      padding: 18px; box-shadow: var(--shadow);
+    }
+    .screen-head { height: 32px; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--line); padding-bottom:10px; }
+    .screen-title { font-weight: 800; font-size: 13px; }
+    .textarea { margin-top: 18px; height: 92px; border: 1px solid var(--line); border-radius: 12px; background: rgba(255,255,255,.025); padding: 12px; color: var(--muted); font-size: 12px; }
+    .screen-btn { margin-top: 10px; height: 38px; border-radius: 10px; background: linear-gradient(90deg, var(--indigo), var(--violet)); display:grid; place-items:center; font-size:12px; font-weight:800; }
+    .result { margin-top: 14px; border:1px solid rgba(255,107,122,.35); border-radius:12px; padding:12px; background:rgba(255,107,122,.05); }
+    .counter { width: 70px; height:70px; border-radius:50%; display:grid; place-items:center; border:7px solid var(--red); font-size:17px; font-weight:900; float:right; }
+    .timeline { position: relative; display:flex; justify-content:space-between; align-items:flex-start; margin-top: 18px; }
+    .timeline::before { content:""; position:absolute; top:24px; left:7%; right:7%; height:2px; background:var(--line); }
+    .timeline-node { position:relative; z-index:2; width:18%; text-align:center; }
+    .timeline-node .round { width:50px; height:50px; margin:0 auto 8px; border-radius:50%; display:grid; place-items:center; background:#252a50; border:1px solid var(--line); }
+    .timeline-node.active .round { background:var(--indigo); box-shadow:0 0 24px rgba(124,131,255,.38); }
+    .timeline-node small { color:var(--muted); }
+    .table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    .table th { color: var(--muted); text-align:left; font-size:10px; text-transform:uppercase; letter-spacing:1px; border-bottom:1px solid var(--line); padding:9px; }
+    .table td { border-bottom:1px solid var(--line); padding:10px 9px; }
+    .slide-footer { margin-top: auto; display:flex; justify-content:space-between; color:var(--muted); font-size:11px; }
+    .title-center { text-align: center; align-items: center; justify-content: center; }
+    .title-center h1 { max-width: 900px; }
+    .title-meta { display:flex; gap:10px; margin-top:20px; }
+    .title-meta .pill { background:rgba(255,255,255,.04); }
+    @media print {
+      body { overflow: visible; background:white; }
+      .app { display:block; }
+      aside { display:none; }
+      main { overflow:visible; background:white; }
+      .slide { position:relative; display:flex !important; opacity:1 !important; transform:none !important; width:13.333in; height:7.5in; page-break-after:always; background:var(--bg); }
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="brand"><div class="brand-mark">◈</div><div>Flow Deck</div></div>
+    <nav class="nav" id="nav">
+      <button class="active" data-slide="0"><span>01</span>Overview</button>
+      <button data-slide="1"><span>02</span>Documents</button>
+      <button data-slide="2"><span>03</span>Product & UX</button>
+      <button data-slide="3"><span>04</span>User Journey</button>
+      <button data-slide="4"><span>05</span>System Context</button>
+      <button data-slide="5"><span>06</span>Agent Workflow</button>
+      <button data-slide="6"><span>07</span>Backend & Data</button>
+      <button data-slide="7"><span>08</span>Build & Quality</button>
+      <button data-slide="8"><span>09</span>Results & Demo</button>
+    </nav>
+    <div class="controls">
+      <button id="prev" title="Previous slide">‹</button>
+      <button id="next" title="Next slide">›</button>
+    </div>
+  </aside>
+
+  <main>
+    <section class="slide active title-center">
+      <div class="eyebrow">Project documentation visual map</div>
+      <h1><span class="gradient">Scam Message Checker</span></h1>
+      <p class="subtitle" style="font-size:19px">From product requirement to deployed multi-agent system</p>
+      <div class="title-meta">
+        <span class="pill"><span class="dot"></span> FastAPI</span>
+        <span class="pill">LangGraph</span>
+        <span class="pill">ML + LLM</span>
+        <span class="pill">SQLite / PostgreSQL</span>
+      </div>
+      <div class="slide-footer" style="width:100%"><span>Class presentation</span><span>01 / 09</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="eyebrow">01 — Requirement trail</div>
+      <h2>Six documents, one end-to-end system</h2>
+      <div class="grid-3" style="grid-template-columns:repeat(3,1fr);">
+        <div class="card doc-card"><b>1. Product Requirements</b><small>Problem, users, goals, stories, success metrics and risks.</small></div>
+        <div class="card doc-card"><b>2. UI / UX Brief</b><small>Screens, visual language, interaction states and accessibility.</small></div>
+        <div class="card doc-card"><b>3. Technical Requirements</b><small>Stack, configuration, limits, security and test requirements.</small></div>
+        <div class="card doc-card"><b>4. High-Level Design</b><small>System context, components, request flow and deployment.</small></div>
+        <div class="card doc-card"><b>5. Backend Schema</b><small>Tables, relationships, REST endpoints and Pydantic models.</small></div>
+        <div class="card doc-card"><b>6. Low-Level Design</b><small>Graph state, agent logic, fallback, cache and test plan.</small></div>
+      </div>
+      <div style="margin-top:18px" class="flow flow-horizontal">
+        <div class="node primary"><strong>WHY</strong><small>PRD</small></div><div class="arrow">→</div>
+        <div class="node primary"><strong>WHAT / LOOK</strong><small>TRD + UI/UX</small></div><div class="arrow">→</div>
+        <div class="node primary"><strong>HOW</strong><small>HLD + LLD</small></div><div class="arrow">→</div>
+        <div class="node primary"><strong>STORE & SERVE</strong><small>Backend Schema</small></div>
+      </div>
+      <div class="slide-footer"><span>Documentation architecture</span><span>02 / 09</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="eyebrow">02 — Product vision</div>
+      <h2>One paste. One clear decision.</h2>
+      <div class="grid-3" style="align-items:stretch">
+        <div class="card" style="padding:18px">
+          <span class="pill">Target users</span>
+          <h3 style="margin:14px 0 8px">People need context</h3>
+          <p class="muted" style="font-size:13px;line-height:1.7">General users, family members checking for relatives, and students evaluating the system.</p>
+          <span class="chip">English</span><span class="chip">Roman Urdu</span>
+        </div>
+        <div class="card" style="padding:18px">
+          <span class="pill">Core journey</span>
+          <div class="flow" style="grid-template-columns:1fr 24px 1fr 24px 1fr;margin-top:18px">
+            <div class="node green"><strong>Paste</strong><small>1–2000 chars</small></div><div class="arrow">›</div>
+            <div class="node primary"><strong>Check</strong><small>Fast or deep</small></div><div class="arrow">›</div>
+            <div class="node red"><strong>Act</strong><small>Verdict + advice</small></div>
+          </div>
+        </div>
+        <div class="card" style="padding:18px">
+          <span class="pill">Success</span>
+          <div style="margin-top:14px">
+            <span class="muted">English ML F1</span><div class="big-number">96.86%</div>
+            <div class="bar"><i style="width:96.86%"></i></div>
+            <p class="muted" style="font-size:12px;margin:12px 0 0">No crashes • under 5 sec deep • cache under 200 ms</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer"><span>Product requirements + UI/UX</span><span>03 / 09</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="eyebrow">03 — Screen flow</div>
+      <h2>Built for two-actions-first use</h2>
+      <div class="grid-2" style="grid-template-columns:.75fr 1.25fr">
+        <div class="card" style="padding:18px">
+          <b>Input screen</b>
+          <p class="muted" style="font-size:12px">Paste or load an example</p>
+          <div class="node primary" style="margin-top:18px"><strong>Header</strong><small>Theme + How it works</small></div>
+          <div class="arrow" style="height:26px">↓</div>
+          <div class="node"><strong>Message textarea</strong><small>Counter + examples</small></div>
+          <div class="arrow" style="height:26px">↓</div>
+          <div class="node green"><strong>Check message</strong><small>Ctrl + Enter</small></div>
+        </div>
+        <div class="screen">
+          <div class="screen-head"><span class="screen-title">🛡 Scam Message Checker</span><span class="pill" style="padding:4px 8px">🌙 Dark</span></div>
+          <div class="textarea">Your account will be blocked today. Share OTP now to verify…</div>
+          <div class="screen-btn">Check message</div>
+          <div class="result">
+            <div class="counter">92%</div>
+            <span class="pill" style="color:#ffc1c7;border-color:rgba(255,107,122,.35)">SUSPICIOUS</span>
+            <h3 style="margin:9px 0 4px;font-size:15px">Urgent account threat</h3>
+            <small class="muted">OTP request • shortened link • bank impersonation</small>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer"><span>User experience + interaction states</span><span>04 / 09</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="eyebrow">04 — Architecture</div>
+      <h2>System context</h2>
+      <div style="display:grid;grid-template-columns:1fr 42px 1.4fr 42px 1fr 42px 1fr;align-items:center">
+        <div class="node primary" style="min-height:130px"><strong>Browser</strong><small>HTML • CSS • JavaScript</small></div>
+        <div class="arrow">→</div>
+        <div class="node primary" style="min-height:130px"><strong>FastAPI Application</strong><small>Validation • rate limit • cache • routes • static UI</small></div>
+        <div class="arrow">→</div>
+        <div>
+          <div class="node green"><strong>LangGraph</strong><small>Agents + routing</small></div>
+          <div class="arrow" style="height:18px">↓</div>
+          <div class="node amber"><strong>Groq API</strong><small>Llama 3.3 / 3.1</small></div>
+        </div>
+        <div class="arrow">→</div>
+        <div>
+          <div class="node"><strong>ML model</strong><small>TF-IDF + Logistic Regression</small></div>
+          <div class="arrow" style="height:18px">↓</div>
+          <div class="node"><strong>Database</strong><small>PostgreSQL / SQLite</small></div>
+        </div>
+      </div>
+      <div style="margin-top:24px" class="grid-4">
+        <div class="card" style="padding:12px"><span class="label">Portability</span><div style="margin-top:6px;font-weight:800">Docker + local venv</div></div>
+        <div class="card" style="padding:12px"><span class="label">Latency</span><div style="margin-top:6px;font-weight:800">&lt; 5 sec deep path</div></div>
+        <div class="card" style="padding:12px"><span class="label">Privacy</span><div style="margin-top:6px;font-weight:800">Local database</div></div>
+        <div class="card" style="padding:12px"><span class="label">Security</span><div style="margin-top:6px;font-weight:800">Prompt isolation</div></div>
+      </div>
+      <div class="slide-footer"><span>High-level design</span><span>05 / 09</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="eyebrow">05 — Agent orchestration</div>
+      <h2>Fast for certainty. Deep for ambiguity.</h2>
+      <div class="timeline">
+        <div class="timeline-node"><div class="round">START</div><b>Input</b><br><small>SHA-256 cache</small></div>
+        <div class="timeline-node active"><div class="round">EX</div><b>Extractor</b><br><small>Parallel</small></div>
+        <div class="timeline-node active"><div class="round">ML</div><b>Classifier</b><br><small>Parallel</small></div>
+        <div class="timeline-node"><div class="round">R</div><b>Router</b><br><small>Fast / Deep</small></div>
+        <div class="timeline-node"><div class="round">LLM</div><b>Analyst</b><br><small>Deep only</small></div>
+        <div class="timeline-node"><div class="round">✓</div><b>Verdict</b><br><small>Final result</small></div>
+      </div>
+      <div class="grid-2" style="margin-top:24px">
+        <div class="card" style="padding:16px">
+          <span class="pill"><span class="dot"></span> Fast path</span>
+          <h3 style="margin:12px 0 6px">Clearly high or clearly low</h3>
+          <p class="muted" style="font-size:12px">ML score and rule risk both agree → skip LLM and produce a shorter verdict.</p>
+        </div>
+        <div class="card" style="padding:16px">
+          <span class="pill" style="color:var(--amber)">Deep path</span>
+          <h3 style="margin:12px 0 6px">Disagreement or uncertainty</h3>
+          <p class="muted" style="font-size:12px">LLM analyst examines context, language and red flags → final verdict agent combines evidence.</p>
+        </div>
+      </div>
+      <div class="slide-footer"><span>Low-level design + LangGraph</span><span>06 / 09</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="eyebrow">06 — Data contract</div>
+      <h2>One check, many outputs</h2>
+      <div class="grid-2" style="grid-template-columns:1fr 1fr">
+        <div class="card" style="padding:16px">
+          <b>checks</b>
+          <table class="table" style="margin-top:8px">
+            <tr><td>message + hash</td><td class="muted">input + cache key</td></tr>
+            <tr><td>label + confidence</td><td class="muted">SAFE / SUSPICIOUS</td></tr>
+            <tr><td>ml_score + rule_risk</td><td class="muted">0.0 – 1.0</td></tr>
+            <tr><td>summary + advice</td><td class="muted">plain-language result</td></tr>
+            <tr><td>path + mode + trace</td><td class="muted">fast/deep, normal/degraded</td></tr>
+            <tr><td>latency_ms + created_at</td><td class="muted">timing and audit</td></tr>
+          </table>
+        </div>
+        <div>
+          <div class="card" style="padding:16px">
+            <b>feedback</b>
+            <p class="muted" style="font-size:12px">check_id → is_correct → created_at</p>
+            <div class="arrow" style="height:26px">1 check : many feedback rows</div>
+          </div>
+          <div class="card" style="padding:16px;margin-top:14px">
+            <b>REST API</b>
+            <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin-top:10px">
+              <span class="chip">POST /api/check</span><span class="chip">POST /api/feedback</span>
+              <span class="chip">GET /api/history</span><span class="chip">GET /api/stats</span>
+              <span class="chip">GET /api/graph</span><span class="chip">GET /api/metrics</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer"><span>Backend schema + API contract</span><span>07 / 09</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="eyebrow">07 — Implementation quality</div>
+      <h2>Designed to survive demo conditions</h2>
+      <div class="grid-3">
+        <div class="card" style="padding:16px">
+          <span class="pill">Reliability</span>
+          <div class="flow" style="grid-template-columns:1fr 18px 1fr 18px 1fr;margin-top:14px">
+            <div class="node"><strong>Primary LLM</strong></div><div class="arrow">›</div>
+            <div class="node amber"><strong>Fallback LLM</strong></div><div class="arrow">›</div>
+            <div class="node red"><strong>Degraded</strong></div>
+          </div>
+        </div>
+        <div class="card" style="padding:16px">
+          <span class="pill">ML evidence</span>
+          <div style="margin-top:16px"><span class="label">Accuracy</span><div class="big-number">99.12%</div></div>
+          <div style="margin-top:10px"><span class="label">Precision / Recall</span><div style="font-size:21px;font-weight:900">98.09% / 95.65%</div></div>
+        </div>
+        <div class="card" style="padding:16px">
+          <span class="pill">Security</span>
+          <div style="margin-top:12px;font-size:13px;line-height:1.8">
+            <div>✓ 20 requests / minute</div>
+            <div>✓ 1–2000 character limit</div>
+            <div>✓ Delimited untrusted input</div>
+            <div>✓ API key in environment</div>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:16px" class="card" style="padding:16px">
+        <b>Test matrix</b>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+          <span class="chip">English scams</span><span class="chip">Roman Urdu scams</span><span class="chip">Safe messages</span>
+          <span class="chip">Prompt injection</span><span class="chip">Repeated / cached</span><span class="chip">Wi-Fi off</span><span class="chip">429 rate limit</span>
+        </div>
+      </div>
+      <div class="slide-footer"><span>Technical requirements + LLD test plan</span><span>08 / 09</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="eyebrow">08 — Presentation close</div>
+      <h2>What to demonstrate live</h2>
+      <div class="grid-4" style="margin-top:14px">
+        <div class="card" style="padding:18px">
+          <div class="big-number" style="color:var(--red)">01</div>
+          <b style="display:block;margin-top:10px">One clear verdict</b>
+          <p class="muted" style="font-size:12px">Check an English scam and explain the red flags.</p>
+        </div>
+        <div class="card" style="padding:18px">
+          <div class="big-number" style="color:var(--amber)">02</div>
+          <b style="display:block;margin-top:10px">Roman Urdu routing</b>
+          <p class="muted" style="font-size:12px">Show the deep path and LLM analysis.</p>
+        </div>
+        <div class="card" style="padding:18px">
+          <div class="big-number" style="color:var(--cyan)">03</div>
+          <b style="display:block;margin-top:10px">Agent trace</b>
+          <p class="muted" style="font-size:12px">Expand extractor, ML, router and analyst timings.</p>
+        </div>
+        <div class="card" style="padding:18px">
+          <div class="big-number" style="color:var(--green)">04</div>
+          <b style="display:block;margin-top:10px">Resilience</b>
+          <p class="muted" style="font-size:12px">Repeat for cache; disconnect for degraded mode.</p>
+        </div>
+      </div>
+      <div class="card" style="padding:18px;margin-top:18px;text-align:center">
+        <span class="label">Core story</span>
+        <h2 style="margin:8px 0 2px">“Fast ML makes the decision cheap. LangGraph adds context. Degraded mode keeps the demo alive.”</h2>
+      </div>
+      <div class="slide-footer"><span>Scam Message Checker — closing narrative</span><span>09 / 09</span></div>
+    </section>
+  </main>
+</div>
+<script>
+  const slides = [...document.querySelectorAll('.slide')];
+  const buttons = [...document.querySelectorAll('.nav button')];
+  let current = 0;
+  function show(index) {
+    current = (index + slides.length) % slides.length;
+    slides.forEach((slide, i) => slide.classList.toggle('active', i === current));
+    buttons.forEach((button, i) => button.classList.toggle('active', i === current));
+  }
+  buttons.forEach(button => button.addEventListener('click', () => show(Number(button.dataset.slide))));
+  document.getElementById('prev').addEventListener('click', () => show(current - 1));
+  document.getElementById('next').addEventListener('click', () => show(current + 1));
+  document.addEventListener('keydown', event => {
+    if (['ArrowRight', 'PageDown', ' '].includes(event.key)) show(current + 1);
+    if (['ArrowLeft', 'PageUp'].includes(event.key)) show(current - 1);
+  });
+</script>
+</body>
+</html>

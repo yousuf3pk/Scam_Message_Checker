@@ -1,0 +1,328 @@
+{
+  "total_messages": 30,
+  "ml_only": {
+    "accuracy": 0.9,
+    "precision": 0.8333,
+    "recall": 1.0,
+    "f1": 0.9091
+  },
+  "full_pipeline": {
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+  },
+  "paths": {
+    "fast": 9,
+    "deep": 21
+  },
+  "modes": {
+    "live": 0,
+    "degraded": 30,
+    "cached": 0
+  },
+  "groq_configured": true,
+  "evaluated_at": "2026-12-13T15:21:37.824937+00:00",
+  "details": [
+    {
+      "id": 1,
+      "expected": "SUSPICIOUS",
+      "ml_prob": 0.8883,
+      "ml_label": "SUSPICIOUS",
+      "pipeline_label": "SUSPICIOUS",
+      "path": "fast",
+      "mode": "degraded",
+      "language": "English"
+    },
+    {
+      "id": 2,
+      "expected": "SUSPICIOUS",
+      "ml_prob": 0.9341,
+      "ml_label": "SUSPICIOUS",
+      "pipeline_label": "SUSPICIOUS",
+      "path": "deep",
+      "mode": "degraded",
+      "language": "Roman Urdu"
+    },
+    {
+      "id": 3,
+      "expected": "SUSPICIOUS",
+      "ml_prob": 0.831,
+      "ml_label": "SUSPICIOUS",
+      "pipeline_label": "SUSPICIOUS",
+      "path": "fast",
+      "mode": "degraded",
+      "language": "English"
+    },
+    {
+      "id": 4,
+      "expected": "SUSPICIOUS",
+      "ml_prob": 0.8567,
+      "ml_label": "SUSPICIOUS",
+      "pipeline_label": "SUSPICIOUS",
+      "path": "deep",
+      "mode": "degraded",
+      "language": "Roman Urdu"
+    },
+    {
+      "id": 5,
+      "expected": "SUSPICIOUS",
+      "ml_prob": 0.7556,
+      "ml_label": "SUSPICIOUS",
+      "pipeline_label": "SUSPICIOUS",
+      "path": "deep",
+      "mode": "degraded",
+      "language": "English"
+    },
+    {
+      "id": 6,
+      "expected": "SUSPICIOUS",
+      "ml_prob": 0.8863,
+      "ml_label": "SUSPICIOUS",
+      "pipeline_label": "SUSPICIOUS",
+      "path": "deep",
+      "mode": "degraded",
+      "language": "Roman Urdu"
+    },
+    {
+      "id": 7,
+      "expected": "SUSPICIOUS",
+      "ml_prob": 0.8525,
+      "ml_label": "SUSPICIOUS",
+      "pipeline_label": "SUSPICIOUS",
+      "path": "fast",
+      "mode": "degraded",
+      "language": "English"
+    },
+    {
+      "id": 8,
+      "expected": "SUSPICIOUS",
+      "ml_prob": 0.9179,
+      "ml_label": "SUSPICIOUS",
+      "pipeline_label": "SUSPICIOUS",
+      "path": "deep",
+      "mode": "degraded",
+      "language": "Roman Urdu"
+    },
+    {
+      "id": 9,
+      "expected": "SUSPICIOUS",
+      "ml_prob": 0.7131,
+      "ml_label": "SUSPICIOUS",
+      "pipeline_label": "SUSPICIOUS",
+      "path": "deep",
+      "mode": "degraded",
+      "language": "English"
+    },
+    {
+      "id": 10,
+      "expected": "SUSPICIOUS",
+      "ml_prob": 0.9535,
+      "ml_label": "SUSPICIOUS",
+      "pipeline_label": "SUSPICIOUS",
+      "path": "fast",
+      "mode": "degraded",
+      "language": "Roman Urdu"
+    },
+    {
+      "id": 11,
+      "expected": "SUSPICIOUS",
+      "ml_prob": 0.7034,
+      "ml_label": "SUSPICIOUS",
+      "pipeline_label": "SUSPICIOUS",
+      "path": "deep",
+      "mode": "degraded",
+      "language": "English"
+    },
+    {
+      "id": 12,
+      "expected": "SUSPICIOUS",
+      "ml_prob": 0.9209,
+      "ml_label": "SUSPICIOUS",
+      "pipeline_label": "SUSPICIOUS",
+      "path": "deep",
+      "mode": "degraded",
+      "language": "Roman Urdu"
+    },
+    {
+      "id": 13,
+      "expected": "SUSPICIOUS",
+      "ml_prob": 0.9192,
+      "ml_label": "SUSPICIOUS",
+      "pipeline_label": "SUSPICIOUS",
+      "path": "fast",
+      "mode": "degraded",
+      "language": "English"
+    },
+    {
+      "id": 14,
+      "expected": "SUSPICIOUS",
+      "ml_prob": 0.9403,
+      "ml_label": "SUSPICIOUS",
+      "pipeline_label": "SUSPICIOUS",
+      "path": "fast",
+      "mode": "degraded",
+      "language": "Roman Urdu"
+    },
+    {
+      "id": 15,
+      "expected": "SUSPICIOUS",
+      "ml_prob": 0.9861,
+      "ml_label": "SUSPICIOUS",
+      "pipeline_label": "SUSPICIOUS",
+      "path": "fast",
+      "mode": "degraded",
+      "language": "English"
+    },
+    {
+      "id": 16,
+      "expected": "SAFE",
+      "ml_prob": 0.4816,
+      "ml_label": "SAFE",
+      "pipeline_label": "SAFE",
+      "path": "deep",
+      "mode": "degraded",
+      "language": "English"
+    },
+    {
+      "id": 17,
+      "expected": "SAFE",
+      "ml_prob": 0.3362,
+      "ml_label": "SAFE",
+      "pipeline_label": "SAFE",
+      "path": "deep",
+      "mode": "degraded",
+      "language": "Roman Urdu"
+    },
+    {
+      "id": 18,
+      "expected": "SAFE",
+      "ml_prob": 0.4282,
+      "ml_label": "SAFE",
+      "pipeline_label": "SAFE",
+      "path": "deep",
+      "mode": "degraded",
+      "language": "English"
+    },
+    {
+      "id": 19,
+      "expected": "SAFE",
+      "ml_prob": 0.6542,
+      "ml_label": "SUSPICIOUS",
+      "pipeline_label": "SAFE",
+      "path": "deep",
+      "mode": "degraded",
+      "language": "Roman Urdu"
+    },
+    {
+      "id": 20,
+      "expected": "SAFE",
+      "ml_prob": 0.651,
+      "ml_label": "SUSPICIOUS",
+      "pipeline_label": "SAFE",
+      "path": "deep",
+      "mode": "degraded",
+      "language": "English"
+    },
+    {
+      "id": 21,
+      "expected": "SAFE",
+      "ml_prob": 0.1683,
+      "ml_label": "SAFE",
+      "pipeline_label": "SAFE",
+      "path": "fast",
+      "mode": "degraded",
+      "language": "Roman Urdu"
+    },
+    {
+      "id": 22,
+      "expected": "SAFE",
+      "ml_prob": 0.2571,
+      "ml_label": "SAFE",
+      "pipeline_label": "SAFE",
+      "path": "deep",
+      "mode": "degraded",
+      "language": "English"
+    },
+    {
+      "id": 23,
+      "expected": "SAFE",
+      "ml_prob": 0.2418,
+      "ml_label": "SAFE",
+      "pipeline_label": "SAFE",
+      "path": "deep",
+      "mode": "degraded",
+      "language": "Roman Urdu"
+    },
+    {
+      "id": 24,
+      "expected": "SAFE",
+      "ml_prob": 0.4077,
+      "ml_label": "SAFE",
+      "pipeline_label": "SAFE",
+      "path": "deep",
+      "mode": "degraded",
+      "language": "English"
+    },
+    {
+      "id": 25,
+      "expected": "SAFE",
+      "ml_prob": 0.7772,
+      "ml_label": "SUSPICIOUS",
+      "pipeline_label": "SAFE",
+      "path": "deep",
+      "mode": "degraded",
+      "language": "English"
+    },
+    {
+      "id": 26,
+      "expected": "SAFE",
+      "ml_prob": 0.2497,
+      "ml_label": "SAFE",
+      "pipeline_label": "SAFE",
+      "path": "deep",
+      "mode": "degraded",
+      "language": "Roman Urdu"
+    },
+    {
+      "id": 27,
+      "expected": "SAFE",
+      "ml_prob": 0.0992,
+      "ml_label": "SAFE",
+      "pipeline_label": "SAFE",
+      "path": "fast",
+      "mode": "degraded",
+      "language": "English"
+    },
+    {
+      "id": 28,
+      "expected": "SAFE",
+      "ml_prob": 0.2143,
+      "ml_label": "SAFE",
+      "pipeline_label": "SAFE",
+      "path": "deep",
+      "mode": "degraded",
+      "language": "Roman Urdu"
+    },
+    {
+      "id": 29,
+      "expected": "SAFE",
+      "ml_prob": 0.2602,
+      "ml_label": "SAFE",
+      "pipeline_label": "SAFE",
+      "path": "deep",
+      "mode": "degraded",
+      "language": "English"
+    },
+    {
+      "id": 30,
+      "expected": "SAFE",
+      "ml_prob": 0.2181,
+      "ml_label": "SAFE",
+      "pipeline_label": "SAFE",
+      "path": "deep",
+      "mode": "degraded",
+      "language": "Mixed English/Roman Urdu"
+    }
+  ]
+}

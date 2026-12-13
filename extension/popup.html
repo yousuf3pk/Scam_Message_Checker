@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="popup.css">
+    <title>Scam Message Checker</title>
+</head>
+
+<body>
+    <header>
+        <div><strong>Scam Checker</strong>
+            <div id="status" class="sub">Checking backend…</div>
+        </div>
+        <label class="sw"><input type="checkbox" id="on" aria-label="Monitoring on or off"><span></span></label>
+    </header>
+    <p id="mon" class="sub">Monitoring is off. Turn it on to scan incoming messages on chat pages.</p>
+    <section class="stats">
+        <div><b id="s0">0</b>scanned</div>
+        <div><b id="s1" class="amber">0</b>careful</div>
+        <div><b id="s2" class="red">0</b>scam</div>
+    </section>
+    <h2>Recently flagged</h2>
+    <ul id="list">
+        <li class="sub">Nothing flagged yet.</li>
+    </ul>
+    <h2>Check a message</h2>
+    <textarea id="t" rows="3" placeholder="Paste a message…"></textarea>
+    <button id="go">Check message</button>
+    <div id="out"></div>
+    <footer><a id="dash" href="#" target="_blank">Open dashboard</a><input id="be" aria-label="Backend URL"
+            value="http://localhost:8000"></footer>
+    <script src="popup.js"></script>
+</body>
+
+</html>

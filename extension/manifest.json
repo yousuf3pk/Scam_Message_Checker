@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Scam Message Checker",
+  "version": "1.0.0",
+  "description": "Flags scam messages on chat pages as they arrive. Opt-in, incoming messages only.",
+  "permissions": ["storage", "contextMenus"],
+  "host_permissions": ["http://localhost/*", "http://127.0.0.1/*"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_popup": "popup.html", "default_icon": { "16": "icon16.png", "48": "icon48.png", "128": "icon128.png" } },
+  "icons": { "16": "icon16.png", "48": "icon48.png", "128": "icon128.png" },
+  "content_scripts": [{ "matches": ["<all_urls>"], "js": ["content.js"], "css": ["content.css"], "run_at": "document_idle" }],
+  "commands": { "check-selection": { "suggested_key": { "default": "Alt+Shift+S" }, "description": "Check the selected text" } }
+}

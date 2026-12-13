@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scam Message Checker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <!-- Soft animated aurora glow behind hero -->
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="brand" aria-label="Scam Message Checker Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </span>
+        <span class="brand-name">Scam Message Checker</span>
+      </a>
+
+      <nav class="header-actions" aria-label="Header controls">
+        <button type="button" id="how-nav-btn" class="ghost-btn">How it works</button>
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Toggle light or dark theme" aria-pressed="true" title="Toggle theme">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero + Input Card -->
+    <section class="hero" aria-labelledby="hero-title">
+      <h1 id="hero-title" class="hero-title">Is this message a scam?</h1>
+      <p class="hero-subtitle">
+        Paste any SMS or WhatsApp message in English or Roman Urdu. Our multi-agent ML &amp; LLM pipeline checks it in seconds.
+      </p>
+
+      <div class="glass-card input-card">
+        <label for="message-input" class="sr-only">Paste SMS or WhatsApp message</label>
+        <textarea
+          id="message-input"
+          rows="5"
+          maxlength="2000"
+          placeholder="Paste a suspicious SMS, bank alert, prize claim, or WhatsApp message..."
+        ></textarea>
+
+        <div class="examples-row" role="group" aria-label="Example messages">
+          <span class="examples-label">Try an example:</span>
+          <button type="button" class="example-chip" data-example="english_scam">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+            English scam
+          </button>
+          <button type="button" class="example-chip" data-example="safe">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+            Safe message
+          </button>
+          <button type="button" class="example-chip" data-example="roman_urdu_scam">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            Roman Urdu scam
+          </button>
+        </div>
+
+        <div class="input-footer">
+          <div class="counter-hint">
+            <span id="char-count" class="char-count">0 / 2000</span>
+            <span class="shortcut-hint" aria-hidden="true">Ctrl + Enter to check</span>
+          </div>
+          <button id="check-btn" type="button" class="primary-btn">
+            <span class="btn-spinner" aria-hidden="true"></span>
+            <span class="btn-label">Check message</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Loading Skeleton -->
+    <section id="loading-card" class="glass-card loading-card hidden" aria-live="polite" aria-busy="true">
+      <div class="loading-status-row">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span id="loading-status" class="loading-status">Extracting features...</span>
+      </div>
+      <div class="skeleton-grid">
+        <div class="skeleton-line lg"></div>
+        <div class="skeleton-line md"></div>
+        <div class="skeleton-line sm"></div>
+      </div>
+    </section>
+
+    <!-- Result Card -->
+    <section id="result-card" class="glass-card result-card hidden" aria-live="polite" aria-labelledby="verdict-badge">
+      <div class="result-top">
+        <div class="verdict-block">
+          <div class="verdict-badges">
+            <span id="verdict-badge" class="verdict-badge safe">
+              <span id="verdict-icon" class="verdict-icon" aria-hidden="true"></span>
+              <span id="verdict-text">SAFE</span>
+            </span>
+            <div class="meta-pills">
+              <span id="latency-pill" class="meta-pill">0 ms</span>
+              <span id="path-pill" class="meta-pill">Fast path</span>
+              <span id="scam-type-pill" class="meta-pill hidden"></span>
+              <span id="mode-pill" class="meta-pill warn hidden"></span>
+            </div>
+          </div>
+
+          <p id="result-summary" class="result-summary"></p>
+        </div>
+
+        <!-- Animated Circular Confidence Gauge -->
+        <div class="gauge-wrap" aria-label="Confidence score">
+          <svg class="gauge-svg" viewBox="0 0 100 100" width="96" height="96" aria-hidden="true">
+            <circle class="gauge-track" cx="50" cy="50" r="42" />
+            <circle id="gauge-arc" class="gauge-arc" cx="50" cy="50" r="42" />
+          </svg>
+          <div class="gauge-center">
+            <span id="confidence-value" class="gauge-number">0%</span>
+            <span class="gauge-label">Confidence</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="flags-wrap" class="flags-wrap hidden" aria-label="Detected red flags"></div>
+
+      <div class="advice-box">
+        <span class="advice-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+        </span>
+        <p id="result-advice" class="advice-text"></p>
+      </div>
+
+      <div class="echo-box">
+        <div class="section-eyebrow">Analyzed message</div>
+        <p id="highlighted-message" class="highlighted-message"></p>
+      </div>
+
+      <!-- Horizontal / Mobile-Vertical Agent Pipeline Timeline -->
+      <div class="pipeline-section">
+        <div class="pipeline-header">
+          <span class="section-eyebrow">Agent pipeline</span>
+          <span class="pipeline-hint">Click any node to inspect output</span>
+        </div>
+        <div id="pipeline-timeline" class="pipeline-timeline" role="region" aria-label="Agent execution timeline"></div>
+        <div id="pipeline-detail" class="pipeline-detail hidden" aria-live="polite">
+          <div class="pipeline-detail-head">
+            <strong id="pipeline-detail-title">Agent output</strong>
+            <button type="button" id="pipeline-detail-close" class="detail-close-btn" aria-label="Close agent details">&times;</button>
+          </div>
+          <pre id="pipeline-detail-json" class="trace-json"></pre>
+        </div>
+      </div>
+
+      <!-- Feedback -->
+      <div class="feedback-bar">
+        <span class="feedback-prompt">Was this correct?</span>
+        <div class="feedback-actions">
+          <button type="button" id="fb-up" class="fb-btn" aria-label="Yes, verdict was correct">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg>
+            Yes
+          </button>
+          <button type="button" id="fb-down" class="fb-btn" aria-label="No, verdict was incorrect">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 14V2"/><path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z"/></svg>
+            No
+          </button>
+        </div>
+        <span id="fb-status" class="fb-status" aria-live="polite"></span>
+      </div>
+    </section>
+
+    <!-- Below the Fold: Stats, Recent Checks, How It Works -->
+    <section class="below-fold" aria-label="Activity and architecture">
+      <div class="stats-grid" aria-label="Usage statistics">
+        <div class="glass-card stat-card">
+          <div class="stat-label">Total checks</div>
+          <div id="stat-total" class="stat-value">—</div>
+        </div>
+        <div class="glass-card stat-card">
+          <div class="stat-label">Suspicious rate</div>
+          <div id="stat-suspicious" class="stat-value">—</div>
+        </div>
+        <div class="glass-card stat-card">
+          <div class="stat-label">Feedback accuracy</div>
+          <div id="stat-accuracy" class="stat-value">—</div>
+        </div>
+      </div>
+
+      <div class="glass-card history-card">
+        <div class="card-header-row">
+          <h2 class="section-title">Recent checks</h2>
+          <span class="section-note">Click an item to view result</span>
+        </div>
+        <ul id="history-list" class="history-list">
+          <li class="history-empty">Loading recent checks...</li>
+        </ul>
+      </div>
+
+      <section id="how-section" class="how-section" aria-labelledby="how-toggle">
+        <div class="how-toggle-row">
+          <button type="button" id="how-toggle" class="ghost-btn" aria-expanded="false" aria-controls="how-panel">
+            How it works &amp; benchmarks
+          </button>
+        </div>
+
+        <div id="how-panel" class="how-panel hidden">
+          <div class="glass-card how-card">
+            <h2 class="section-title">LangGraph Multi-Agent Architecture</h2>
+            <div id="mermaid-container" class="mermaid-container">Loading diagram...</div>
+          </div>
+
+          <div id="eval-card" class="glass-card how-card hidden">
+            <div class="card-header-row">
+              <h2 class="section-title">ML-only vs Full Pipeline Accuracy</h2>
+              <span id="eval-subtitle" class="section-note"></span>
+            </div>
+            <div id="eval-chart" class="eval-chart"></div>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Scam Message Checker &middot; Local ML + LangGraph + Groq</span>
+  </footer>
+
+  <!-- Friendly Error Toast -->
+  <div id="error-toast" class="toast hidden" role="alert" aria-live="assertive">
+    <span class="toast-icon" aria-hidden="true">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>
+    </span>
+    <span id="toast-message" class="toast-message"></span>
+    <button type="button" id="toast-close" class="toast-close" aria-label="Dismiss error">&times;</button>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scam Message Checker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+</head>
+
+<body>
+  <nav class="side" aria-label="Main">
+    <div class="brand"><svg viewBox="0 0 24 24" width="26" height="26">
+        <path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z" fill="currentColor" />
+        <path d="m8.5 12 2.5 2.5L16 9.5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"
+          stroke-linejoin="round" />
+      </svg><span>Scam Checker</span></div>
+    <a href="#checker" data-v="checker">Checker</a>
+    <a href="#feed" data-v="feed">Live feed <i class="dot"></i></a>
+    <a href="#history" data-v="history">History</a>
+    <a href="#how" data-v="how">How it works</a>
+    <a href="#ext" data-v="ext">Extension</a>
+    <button id="theme" class="ghost" type="button">Dark mode</button>
+  </nav>
+
+  <main>
+    <section id="v-checker" class="view">
+      <h1>Is this message a scam?</h1>
+      <p class="sub">Paste an SMS or WhatsApp message. Rules, a trained classifier and AI agents check it together.</p>
+      <div class="stats" id="stats"></div>
+      <div class="card">
+        <label for="msg" class="sr">Message to check</label>
+        <textarea id="msg" rows="5" maxlength="2000"
+          placeholder="Paste a message here, English or Roman Urdu…"></textarea>
+        <div class="row">
+          <div class="chips" id="examples"></div><span id="count" class="sub">0 / 2000</span>
+        </div>
+        <div class="row"><span class="sub">Ctrl+Enter to check</span><button id="go" class="btn" type="button">Check
+            message</button></div>
+      </div>
+      <div id="result" aria-live="polite"></div>
+    </section>
+
+    <section id="v-feed" class="view" hidden>
+      <h1>Live feed <span class="live"><i class="dot"></i>updating</span></h1>
+      <p class="sub">Messages caught by the browser extension appear here within seconds.</p>
+      <div id="feed" class="list"></div>
+    </section>
+
+    <section id="v-history" class="view" hidden>
+      <h1>History</h1>
+      <p class="sub">Your last 50 checks.</p>
+      <div id="hist" class="list"></div>
+    </section>
+
+    <section id="v-how" class="view" hidden>
+      <h1>How it works</h1>
+      <p class="sub">A LangGraph of agents. Simple messages take the fast path, ambiguous ones go deep.</p>
+      <div class="card">
+        <div id="diagram" class="scroll">Loading diagram…</div>
+      </div>
+      <div class="card">
+        <h2>Accuracy on unseen messages</h2>
+        <div id="acc" class="sub">No evaluation results yet.</div>
+      </div>
+      <div class="card">
+        <h2>Classifier on held-out data</h2>
+        <div id="mlm" class="sub"></div>
+      </div>
+    </section>
+
+    <section id="v-ext" class="view" hidden>
+      <h1>Browser extension</h1>
+      <p class="sub">Flags scams on chat pages as they arrive. Opt-in, and only incoming messages are read.</p>
+      <div class="card">
+        <ol class="steps">
+          <li>Open <b>chrome://extensions</b> and turn on Developer mode.</li>
+          <li>Choose <b>Load unpacked</b> and select the <b>extension</b> folder.</li>
+          <li>Pin it, open the popup and switch monitoring on.</li>
+          <li>Open the demo chat and watch messages appear in the Live feed.</li>
+        </ol><a class="btn" href="/demo-chat" target="_blank">Open demo chat</a>
+      </div>
+    </section>
+  </main>
+  <div id="toasts" aria-live="assertive"></div>
+  <script src="/static/app.js"></script>
+</body>
+
+</html>
