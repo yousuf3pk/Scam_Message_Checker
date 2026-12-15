@@ -65,3 +65,14 @@ graph TD;
 	llm_analyst --> verdict;
 	verdict --> __end__;
 ```
+## Design & Documentation
+
+- **[High-Level Design (HLD)](docs/High_Level_Design.md):** System context, FastAPI backend, LangGraph multi-agent workflow (parallel Extractor & ML Classifier, Router, LLM Analyst, Verdict), tools, database, flows, deployment, and limitations.
+- **[Low-Level Design (LLD)](docs/Low_Level_Design.md):** Detailed component and implementation design.
+- **[Product Requirements Document (PRD)](docs/Product_Requirements.md):** Problem statement, target users, goals and non-goals, user stories (`US1`–`US8`), functional requirements (`FR1`–`FR19`), success metrics, and risk mitigations.
+- **[UI/UX Brief](docs/UI_UX_Brief.md):** Dashboard views (`#checker`, `#feed`, `#history`, `#how`, `#ext`), Chrome extension UI (340 px popup, badges, Shadow DOM card, `ON` toolbar badge), UI states, accessibility, and copy guidelines.
+
+### High-Level Design Diagram
+
+![Scam Message Checker High-Level Design](docs/hld.png)
+```[cite: 7]
